@@ -309,3 +309,15 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .contact-dialog[open] { animation: contact-enter 180ms ease-out; }
 }
+
+.studio-form button:disabled {
+  opacity: .75;
+  cursor: wait;
+}
+.studio-form-status {
+  margin: 0;
+  font-size: .95rem;
+}
+.studio-form-status:empty { margin-top: -16px; }
+.studio-form .studio-form-status[data-state="success"] { color: #8fe6bd; }
+.studio-form .studio-form-status[data-state="error"] { color: #ffb4ad; }
