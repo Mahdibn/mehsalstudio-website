@@ -18,8 +18,9 @@
   <meta property="og:url" content="https://mehsalstudio.com/">
   <link rel="stylesheet" href="style.css?v=home-2026-2">
   <link rel="stylesheet" href="/assets/store-badges.css?v=1">
-  <link rel="stylesheet" href="home.css?v=12">
+  <link rel="stylesheet" href="home.css?v=13">
   <script src="contact.js?v=10" defer></script>
+  <script src="signal-grid.js?v=1" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -58,15 +59,24 @@
   <main class="studio-main">
     <section class="studio-hero" aria-labelledby="studio-title">
       <div class="studio-intro">
-        <p class="studio-location">Independent app studio · Berlin, Germany</p>
-        <h1 id="studio-title">Mehsal Studio <span>Apps for iPhone and Android.</span></h1>
-        <p>Get a second phone number, edit and convert media, or prepare for Germany’s citizenship test.</p>
-        <a class="studio-cta" href="#projects">Explore our apps <span aria-hidden="true">↓</span></a>
+        <p class="studio-location">Independent app studio / Berlin</p>
+        <h1 id="studio-title">Mehsal <span>Studio</span></h1>
+        <p>Apps for iPhone and Android. Get a second number, edit your media, or practise for Germany’s citizenship test.</p>
+        <a class="studio-cta" href="#projects">Browse apps <span aria-hidden="true">↘</span></a>
       </div>
-      <div class="studio-art" aria-hidden="true">
-        <div class="studio-orbit"></div>
-        <img src="assets/home-logo.png" width="400" height="307" alt="">
-      </div>
+      <section class="signal-console" aria-labelledby="signal-title">
+        <header class="signal-header">
+          <h2 id="signal-title">Signal Grid</h2>
+          <span id="signal-score" hidden>Round 01</span>
+        </header>
+        <p id="signal-instructions">Watch the numbered tiles, then repeat their order.</p>
+        <div class="signal-board" role="group" aria-label="Signal Grid tiles" hidden></div>
+        <div class="signal-controls">
+          <button type="button" class="signal-start" hidden>Start game <span aria-hidden="true">▶</span></button>
+          <p id="signal-status" role="status" aria-atomic="true"></p>
+        </div>
+        <noscript><p>Enable JavaScript to play Signal Grid.</p></noscript>
+      </section>
     </section>
 
     <section class="studio-projects" aria-labelledby="projects">
