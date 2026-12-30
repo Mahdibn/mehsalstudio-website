@@ -135,7 +135,7 @@
         </div>
         <div class="studio-form-row">
           <label for="contact-name">Name
-            <input id="contact-name" name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" title="Enter your name." required>
+            <input id="contact-name" name="name" autocomplete="name" minlength="3" maxlength="100" pattern="\s*\S.+\S\s*" title="Enter at least 3 characters, excluding leading and trailing spaces." required>
           </label>
           <label for="contact-email">Email
             <input id="contact-email" name="email" type="email" autocomplete="email"
