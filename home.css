@@ -241,12 +241,17 @@
   font-weight: 400;
 }
 .studio-form textarea { resize: vertical; }
-.studio-form .studio-form-note {
-  margin: 0;
+.studio-form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.studio-form-actions a {
+  color: var(--muted);
   font-size: .875rem;
 }
 .studio-form button {
-  justify-self: start;
   border: 0;
   font: inherit;
   font-weight: 700;
@@ -255,4 +260,52 @@
 .studio-form :is(input, textarea, button):focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
+}
+
+.contact-dialog {
+  width: min(660px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 24px 80px #0008;
+}
+.contact-dialog::backdrop { background: #070b15cc; }
+.contact-dialog .studio-contact {
+  margin: 0;
+  padding: 52px clamp(18px, 5vw, 40px) 28px;
+  border: 0;
+  text-align: left;
+}
+.contact-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.contact-close:hover { border-color: var(--cyan); }
+.contact-close:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+html:has(.contact-dialog[open]) { overflow: hidden; }
+@keyframes contact-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-dialog[open] { animation: contact-enter 180ms ease-out; }
 }

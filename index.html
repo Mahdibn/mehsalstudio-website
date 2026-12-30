@@ -18,7 +18,8 @@
   <meta property="og:url" content="https://mehsalstudio.com/">
   <link rel="stylesheet" href="style.css?v=home-2026-2">
   <link rel="stylesheet" href="/assets/store-badges.css?v=1">
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=3">
+  <script src="contact.js?v=1" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -132,8 +133,8 @@
       </div>
     </section>
 
-    <section class="contact studio-contact" aria-labelledby="contact">
-      <h2 id="contact">Contact</h2>
+    <section class="contact studio-contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
       <p>For app support, feedback, or partnership inquiries.</p>
       <form class="studio-form" action="https://formsubmit.co/support@mehsalstudio.com" method="post">
         <input type="hidden" name="_subject" value="Mehsal Studio website inquiry">
@@ -149,8 +150,10 @@
         <label for="contact-message">Message
           <textarea id="contact-message" name="message" rows="5" maxlength="4000" required></textarea>
         </label>
-        <p class="studio-form-note">We use your email to reply. Submissions are processed by <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a>.</p>
-        <button class="studio-cta" type="submit">Send message</button>
+        <div class="studio-form-actions">
+          <button class="studio-cta" type="submit">Send message</button>
+          <a href="https://formsubmit.co/privacy.pdf">Form privacy</a>
+        </div>
       </form>
     </section>
   </main>
