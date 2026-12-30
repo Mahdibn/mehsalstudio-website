@@ -336,3 +336,13 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 }
 .studio-field-error:empty { display: none; }
 .studio-form input[aria-invalid="true"] { border-color: #ffb4ad; }
+
+/* Cards in a row share their row heights, so titles, texts and buttons line up. */
+@supports (grid-template-rows: subgrid) {
+  .studio-projects .card { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .studio-projects .card > img { margin-bottom: 14px; }
+  .studio-projects .card > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; height: auto; }
+  .studio-projects .card .stores,
+  .studio-projects .card .badge { grid-row: 3; align-self: start; justify-self: start; }
+  .studio-projects .card .badge { margin: 12px 0 0 !important; }
+}
