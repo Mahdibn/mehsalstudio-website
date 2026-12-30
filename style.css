@@ -47,9 +47,84 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 24p
   .card { flex-direction: column; gap: 12px; }
   .card img { width: 64px; height: 64px; border-radius: 15px; }
 }
-.legal { max-width: 640px; }
-.legal h1 { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: 1.5rem; margin: 24px 0 16px; }
-.legal h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+.imprint-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0, #1a2848, transparent 38rem), var(--bg);
+}
+.legal {
+  flex: 1;
+  width: 100%;
+  max-width: 860px;
+  padding: clamp(24px, 6vw, 64px) 20px clamp(48px, 9vw, 96px);
+}
+.legal-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.legal-home:hover { color: var(--cyan); }
+.legal-header { margin: clamp(32px, 7vw, 72px) 0 32px; }
+.legal h1 {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+.legal-header p {
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+.legal-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+}
+.legal-details section { padding: clamp(20px, 4vw, 36px); }
+.legal-details section + section { border-inline-start: 1px solid var(--line); }
+.legal-details h2 {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.legal-details p { margin: 0 0 12px; }
+.legal-details address {
+  color: var(--muted);
+  font-style: normal;
+}
+.legal-email {
+  display: inline-block;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: .95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.legal-email:hover { border-color: var(--cyan); }
+@media (max-width: 640px) {
+  .legal-details { grid-template-columns: minmax(0, 1fr); }
+  .legal-details section + section {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+  }
+}
 footer a { color: var(--muted); }
 .card { position: relative; transition: border-color .15s, background-color .15s; }
 .card:hover, .card:focus-within { border-color: var(--cyan); background: #16203a; }
