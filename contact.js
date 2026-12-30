@@ -46,8 +46,8 @@ if (contactForm && typeof fetch === 'function') {
     event.preventDefault();
     if (sendButton.disabled) return;
 
-    const fields = Object.fromEntries(new FormData(contactForm));
-    delete fields._next;
+    const fields = new URLSearchParams(new FormData(contactForm));
+    fields.delete('_next');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 60000);
     sendButton.disabled = true;
@@ -58,8 +58,8 @@ if (contactForm && typeof fetch === 'function') {
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(fields),
+        headers: { Accept: 'application/json' },
+        body: fields,
         signal: controller.signal,
       });
       const result = await response.json();
