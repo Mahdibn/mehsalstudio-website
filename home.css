@@ -251,6 +251,13 @@
   color: var(--muted);
   font-size: .875rem;
 }
+.studio-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 .studio-form button {
   border: 0;
   font: inherit;

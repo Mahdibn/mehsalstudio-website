@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://mehsalstudio.com/">
   <link rel="stylesheet" href="style.css?v=home-2026-2">
   <link rel="stylesheet" href="/assets/store-badges.css?v=1">
-  <link rel="stylesheet" href="home.css?v=7">
-  <script src="contact.js?v=6" defer></script>
+  <link rel="stylesheet" href="home.css?v=9">
+  <script src="contact.js?v=8" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -127,9 +127,12 @@
     <section class="contact studio-contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
       <p>For app support, feedback, or partnership inquiries.</p>
-      <form class="studio-form" action="https://formsubmit.co/809990834f353574230199e0ca927726" method="post">
-        <input type="hidden" name="_subject" value="Mehsal Studio website inquiry">
-        <input type="hidden" name="_next" value="https://mehsalstudio.com/contact-confirmation.html">
+      <form class="studio-form" action="https://contact.mehsalstudio.com/" method="post">
+        <div class="studio-hp" aria-hidden="true">
+          <label for="contact-website">Leave this field empty
+            <input id="contact-website" name="website" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
         <div class="studio-form-row">
           <label for="contact-name">Name <span>(optional)</span>
             <input id="contact-name" name="name" autocomplete="name" maxlength="100">
@@ -145,7 +148,7 @@
         </label>
         <div class="studio-form-actions">
           <button class="studio-cta" type="submit">Send message</button>
-          <a href="https://formsubmit.co/privacy.pdf">Form privacy</a>
+          <a href="website-privacy.html">Privacy</a>
         </div>
         <p class="studio-form-status" role="status" aria-atomic="true"></p>
       </form>
@@ -153,7 +156,7 @@
   </main>
 
   <footer>
-    <p>© 2026 Mehsal Studio · Mehdi Bahreini Nejad · <a href="imprint.html">Imprint</a></p>
+    <p>© 2026 Mehsal Studio · Mehdi Bahreini Nejad · <a href="imprint.html">Imprint</a> · <a href="website-privacy.html">Privacy</a></p>
   </footer>
 </body>
 </html>

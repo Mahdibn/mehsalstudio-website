@@ -76,15 +76,13 @@ if (contactForm) {
 if (contactForm && typeof fetch === 'function') {
   const sendButton = contactForm.querySelector('button[type="submit"]');
   const status = contactForm.querySelector('.studio-form-status');
-  const endpoint = new URL(contactForm.action);
-  endpoint.pathname = '/ajax' + endpoint.pathname;
+  const endpoint = contactForm.action;
 
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (sendButton.disabled) return;
 
     const fields = new URLSearchParams(new FormData(contactForm));
-    fields.delete('_next');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 60000);
     sendButton.disabled = true;
@@ -99,11 +97,12 @@ if (contactForm && typeof fetch === 'function') {
         body: fields,
         signal: controller.signal,
       });
-      const result = await response.json();
-      const awaitingActivation = /activat|confirm your (form|email)/i.test(result.message || '');
-      if (!response.ok || awaitingActivation ||
-          (result.success !== true && result.success !== 'true')) {
-        throw new Error('FormSubmit did not confirm the submission.');
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success !== true) {
+        const error = new Error('not_sent');
+        error.status = response.status;
+        error.serverMessage = typeof result.message === 'string' ? result.message : '';
+        throw error;
       }
 
       contactForm.reset();
@@ -113,7 +112,11 @@ if (contactForm && typeof fetch === 'function') {
       status.dataset.state = 'error';
       status.textContent = error.name === 'AbortError'
         ? 'We haven’t received confirmation yet. Your message may already have arrived.'
-        : 'We couldn’t confirm your submission. You can also reach us at support@mehsalstudio.com.';
+        : error.status === 429 && error.serverMessage
+          ? error.serverMessage
+          : error.status === 400
+            ? 'Please check your email address and message.'
+            : 'We couldn’t send your message. You can also reach us at support@mehsalstudio.com.';
     } finally {
       clearTimeout(timeout);
       sendButton.disabled = false;

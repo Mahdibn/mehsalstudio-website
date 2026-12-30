@@ -139,3 +139,14 @@ footer a { color: var(--muted); }
 .stores { align-items: center; }
 .badge { display: inline-block; margin: 0 0 8px !important; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600;
   color: var(--cyan) !important; border: 1px solid var(--cyan); }
+.legal-text {
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+}
+.legal-text section + section { margin-top: 28px; }
+.legal-text h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.legal-text p { margin: 0 0 12px; color: var(--muted); line-height: 1.6; }
+.legal-text a { color: var(--text); }
+.legal-text .legal-updated { margin: 28px 0 0; font-size: .875rem; }
