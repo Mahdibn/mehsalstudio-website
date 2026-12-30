@@ -48,9 +48,8 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 24p
   .card img { width: 64px; height: 64px; border-radius: 15px; }
 }
 .legal { max-width: 640px; }
-.legal h2 { margin-top: 24px; }
-.legal h3 { font-size: 1.1rem; margin: 24px 0 8px; }
-.legal .subtitle { color: var(--muted); margin-top: -12px; }
+.legal h1 { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: 1.5rem; margin: 24px 0 16px; }
+.legal h2 { font-size: 1.1rem; margin: 24px 0 8px; }
 footer a { color: var(--muted); }
 .card { position: relative; transition: border-color .15s, background-color .15s; }
 .card:hover, .card:focus-within { border-color: var(--cyan); background: #16203a; }
