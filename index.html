@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://mehsalstudio.com/">
   <link rel="stylesheet" href="style.css?v=home-2026-2">
   <link rel="stylesheet" href="/assets/store-badges.css?v=1">
-  <link rel="stylesheet" href="home.css?v=10">
-  <script src="contact.js?v=8" defer></script>
+  <link rel="stylesheet" href="home.css?v=11">
+  <script src="contact.js?v=9" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -134,12 +134,14 @@
           </label>
         </div>
         <div class="studio-form-row">
-          <label for="contact-name">Name <span>(optional)</span>
-            <input id="contact-name" name="name" autocomplete="name" maxlength="100">
+          <label for="contact-name">Name
+            <input id="contact-name" name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" title="Enter your name." required>
           </label>
           <label for="contact-email">Email
             <input id="contact-email" name="email" type="email" autocomplete="email"
-                   aria-describedby="contact-email-error" maxlength="254" required>
+                   aria-describedby="contact-email-error" maxlength="254"
+                   pattern="(?=[^@]{1,64}@)[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+(?:[a-zA-Z]{2,63}|[xX][nN]--[a-zA-Z0-9\-]{1,58}[a-zA-Z0-9])"
+                   required>
             <span class="studio-field-error" id="contact-email-error" aria-live="polite"></span>
           </label>
         </div>

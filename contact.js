@@ -39,38 +39,25 @@ const contactForm = document.querySelector('.studio-form');
 if (contactForm) {
   const email = contactForm.elements.email;
   const emailError = document.getElementById('contact-email-error');
-  const domainPattern = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,58}[a-z0-9])$/i;
 
-  function validateEmail(showError) {
-    email.setCustomValidity('');
-    const [local = '', domain = ''] = email.value.split('@');
-    let message = '';
-    if (!email.value) {
-      message = 'Enter your email address.';
-    } else if (email.validity.typeMismatch || local.length > 64 ||
-               local.startsWith('.') || local.endsWith('.') || local.includes('..') ||
-               !domainPattern.test(domain)) {
-      message = 'Enter a complete email address, such as name@example.com.';
-    }
-
-    email.setCustomValidity(message);
-    emailError.textContent = showError ? message : '';
-    if (showError && message) {
+  function updateEmailFeedback(showError) {
+    const invalid = showError && !email.validity.valid;
+    emailError.textContent = invalid
+      ? email.validity.valueMissing
+        ? 'Enter your email address.'
+        : 'Enter a complete email address, such as name@example.com.'
+      : '';
+    if (invalid) {
       email.setAttribute('aria-invalid', 'true');
     } else {
       email.removeAttribute('aria-invalid');
     }
   }
 
-  email.addEventListener('input', () => validateEmail(email.hasAttribute('aria-invalid')));
-  email.addEventListener('blur', () => validateEmail(Boolean(email.value) || email.hasAttribute('aria-invalid')));
-  email.addEventListener('invalid', () => validateEmail(true));
-  contactForm.addEventListener('reset', () => {
-    email.setCustomValidity('');
-    email.removeAttribute('aria-invalid');
-    emailError.textContent = '';
-  });
-  validateEmail(false);
+  email.addEventListener('input', () => updateEmailFeedback(email.hasAttribute('aria-invalid')));
+  email.addEventListener('blur', () => updateEmailFeedback(Boolean(email.value) || email.hasAttribute('aria-invalid')));
+  email.addEventListener('invalid', () => updateEmailFeedback(true));
+  contactForm.addEventListener('reset', () => updateEmailFeedback(false));
 }
 
 if (contactForm && typeof fetch === 'function') {
