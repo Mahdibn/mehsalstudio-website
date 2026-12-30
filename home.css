@@ -201,3 +201,58 @@
   }
   .studio-art img { width: 64%; }
 }
+
+.studio-form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin: 24px auto 0;
+  text-align: left;
+}
+.studio-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+.studio-form label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 6px;
+  row-gap: 6px;
+  font-size: .95rem;
+  font-weight: 650;
+}
+.studio-form label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.studio-form :is(input, textarea) {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #536480;
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.studio-form textarea { resize: vertical; }
+.studio-form .studio-form-note {
+  margin: 0;
+  font-size: .875rem;
+}
+.studio-form button {
+  justify-self: start;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.studio-form :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
