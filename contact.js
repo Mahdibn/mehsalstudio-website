@@ -37,27 +37,48 @@ if (contactLink && contactSection && typeof HTMLDialogElement !== 'undefined' &&
 const contactForm = document.querySelector('.studio-form');
 
 if (contactForm) {
-  const email = contactForm.elements.email;
-  const emailError = document.getElementById('contact-email-error');
+  const validators = {
+    name: (field) => {
+      if (!field.value.trim()) return 'Enter your name.';
+      return field.validity.valid ? '' : 'Enter a name with at least 3 characters.';
+    },
+    email: (field) => {
+      if (field.validity.valueMissing) return 'Enter your email address.';
+      return field.validity.valid ? '' : 'Enter a complete email address, such as name@example.com.';
+    },
+    message: (field) => {
+      if (!field.value.trim()) return 'Enter your message.';
+      return field.validity.valid ? '' : 'Keep your message to 4,000 characters or fewer.';
+    },
+  };
 
-  function updateEmailFeedback(showError) {
-    const invalid = showError && !email.validity.valid;
-    emailError.textContent = invalid
-      ? email.validity.valueMissing
-        ? 'Enter your email address.'
-        : 'Enter a complete email address, such as name@example.com.'
-      : '';
-    if (invalid) {
-      email.setAttribute('aria-invalid', 'true');
-    } else {
-      email.removeAttribute('aria-invalid');
+  for (const [name, validate] of Object.entries(validators)) {
+    const field = contactForm.elements.namedItem(name);
+    const feedback = document.getElementById('contact-' + name + '-error');
+
+    function clearFeedback() {
+      field.setCustomValidity('');
+      field.removeAttribute('aria-invalid');
+      feedback.textContent = '';
     }
-  }
 
-  email.addEventListener('input', () => updateEmailFeedback(email.hasAttribute('aria-invalid')));
-  email.addEventListener('blur', () => updateEmailFeedback(Boolean(email.value) || email.hasAttribute('aria-invalid')));
-  email.addEventListener('invalid', () => updateEmailFeedback(true));
-  contactForm.addEventListener('reset', () => updateEmailFeedback(false));
+    function updateFeedback() {
+      field.setCustomValidity('');
+      const message = validate(field);
+      field.setCustomValidity(message);
+      feedback.textContent = message;
+      if (message) {
+        field.setAttribute('aria-invalid', 'true');
+      } else {
+        field.removeAttribute('aria-invalid');
+      }
+    }
+
+    field.addEventListener('input', updateFeedback);
+    field.addEventListener('blur', updateFeedback);
+    field.addEventListener('invalid', updateFeedback);
+    contactForm.addEventListener('reset', clearFeedback);
+  }
 }
 
 if (contactForm && typeof fetch === 'function') {
