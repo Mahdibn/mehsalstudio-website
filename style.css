@@ -51,7 +51,6 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 24p
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 0, #1a2848, transparent 38rem), var(--bg);
 }
 .legal {
   flex: 1;
