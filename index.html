@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://mehsalstudio.com/">
   <link rel="stylesheet" href="style.css?v=home-2026-2">
   <link rel="stylesheet" href="/assets/store-badges.css?v=1">
-  <link rel="stylesheet" href="home.css?v=6">
-  <script src="contact.js?v=5" defer></script>
+  <link rel="stylesheet" href="home.css?v=7">
+  <script src="contact.js?v=6" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -144,7 +144,9 @@
             <input id="contact-name" name="name" autocomplete="name" maxlength="100">
           </label>
           <label for="contact-email">Email
-            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <input id="contact-email" name="email" type="email" autocomplete="email"
+                   aria-describedby="contact-email-error" maxlength="254" required>
+            <span class="studio-field-error" id="contact-email-error" aria-live="polite"></span>
           </label>
         </div>
         <label for="contact-message">Message

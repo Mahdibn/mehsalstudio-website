@@ -321,3 +321,11 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .studio-form-status:empty { margin-top: -16px; }
 .studio-form .studio-form-status[data-state="success"] { color: #8fe6bd; }
 .studio-form .studio-form-status[data-state="error"] { color: #ffb4ad; }
+
+.studio-form label .studio-field-error {
+  grid-column: 1 / -1;
+  color: #ffb4ad;
+  font-size: .875rem;
+}
+.studio-field-error:empty { display: none; }
+.studio-form input[aria-invalid="true"] { border-color: #ffb4ad; }
