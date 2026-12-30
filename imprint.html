@@ -10,6 +10,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="canonical" href="https://mehsalstudio.com/imprint.html">
   <link rel="stylesheet" href="style.css?v=privacy-1">
+  <link rel="stylesheet" href="home.css?v=14">
+  <script src="contact.js?v=11" defer></script>
 </head>
 <body class="imprint-page">
   <main class="legal">
@@ -24,11 +26,46 @@
         <p><strong>Mehsal Studio</strong><br>Owner: Mehdi Bahreini Nejad</p>
         <address>Dyrekeweg 20<br>12349 Berlin<br>Germany</address>
       </section>
-      <section aria-labelledby="contact">
-        <h2 id="contact">Contact</h2>
-        <a class="legal-email" href="mailto:support@mehsalstudio.com">support@mehsalstudio.com <span aria-hidden="true">↗</span></a>
+      <section aria-labelledby="imprint-contact">
+        <h2 id="imprint-contact">Contact</h2>
+        <p>support@mehsalstudio.com</p>
+        <a class="legal-email" href="#contact" data-contact-trigger>Open contact form <span aria-hidden="true">↗</span></a>
       </section>
     </div>
+    <section class="contact studio-contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>For app support, feedback, or partnership inquiries.</p>
+      <form class="studio-form" action="https://contact.mehsalstudio.com/" method="post">
+        <div class="studio-hp" aria-hidden="true">
+          <label for="contact-website">Leave this field empty
+            <input id="contact-website" name="website" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
+        <div class="studio-form-row">
+          <label for="contact-name">Name
+            <input id="contact-name" name="name" autocomplete="name" minlength="3" maxlength="100" pattern="\s*\S.+\S\s*" aria-describedby="contact-name-error" required>
+            <span class="studio-field-error" id="contact-name-error" aria-live="polite"></span>
+          </label>
+          <label for="contact-email">Email
+            <input id="contact-email" name="email" type="email" autocomplete="email"
+                   aria-describedby="contact-email-error" maxlength="254"
+                   pattern="(?=[^@]{1,64}@)[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+(?:[a-zA-Z]{2,63}|[xX][nN]--[a-zA-Z0-9\-]{1,58}[a-zA-Z0-9])"
+                   required>
+            <span class="studio-field-error" id="contact-email-error" aria-live="polite"></span>
+          </label>
+        </div>
+        <label for="contact-message">Message
+          <textarea id="contact-message" name="message" rows="5" maxlength="4000"
+                    aria-describedby="contact-message-error" required></textarea>
+          <span class="studio-field-error" id="contact-message-error" aria-live="polite"></span>
+        </label>
+        <div class="studio-form-actions">
+          <button class="studio-cta" type="submit">Send message</button>
+          <a href="website-privacy.html">Privacy</a>
+        </div>
+        <p class="studio-form-status" role="status" aria-atomic="true"></p>
+      </form>
+    </section>
   </main>
   <footer>
     <p>© 2026 Mehsal Studio</p>

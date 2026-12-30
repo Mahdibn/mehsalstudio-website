@@ -1,4 +1,4 @@
-const contactLink = document.querySelector('.studio-header a[href="#contact"]');
+const contactLink = document.querySelector('[data-contact-trigger]');
 const contactSection = document.getElementById('contact');
 
 if (contactLink && contactSection && typeof HTMLDialogElement !== 'undefined' &&
