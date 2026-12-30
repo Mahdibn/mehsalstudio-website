@@ -47,6 +47,10 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 24p
   .card { flex-direction: column; gap: 12px; }
   .card img { width: 64px; height: 64px; border-radius: 15px; }
 }
+.home-page,
+.imprint-page {
+  background: radial-gradient(ellipse at 50% 0, #1a2848, transparent 38rem), var(--bg);
+}
 .imprint-page {
   display: flex;
   flex-direction: column;
