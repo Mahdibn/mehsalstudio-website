@@ -52,3 +52,12 @@ footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 24p
 .legal h3 { font-size: 1.1rem; margin: 24px 0 8px; }
 .legal .subtitle { color: var(--muted); margin-top: -12px; }
 footer a { color: var(--muted); }
+.card { position: relative; transition: border-color .15s, background-color .15s; }
+.card:hover, .card:focus-within { border-color: var(--cyan); background: #16203a; }
+.card-link { color: var(--text); text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.card-link:focus-visible { outline: none; }
+.card:has(.card-link:focus-visible) { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.stores a { position: relative; z-index: 1; }
+.badge { display: inline-block; margin: 0 0 8px !important; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600;
+  color: var(--cyan) !important; border: 1px solid var(--cyan); }
