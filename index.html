@@ -3,33 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mehsal Studio – Independent app studio</title>
-  <meta name="description" content="Mehsal Studio is an independent app studio in Berlin, Germany. We make Callino, MediaShot, PassDeutsch, Roto and Camerist.">
+  <title>Mehsal Studio | Independent iPhone &amp; Android Apps</title>
+  <meta name="description" content="Discover Callino, MediaShot and PassDeutsch for iPhone and Android from Mehsal Studio, an independent app studio in Berlin, Germany.">
   <meta name="theme-color" content="#0b111f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mehsal Studio">
   <meta property="og:description" content="Independent app studio in Berlin, Germany: Callino, MediaShot and PassDeutsch for iPhone and Android.">
   <meta property="og:image" content="https://mehsalstudio.com/assets/share.jpg?v=2">
+  <meta property="og:image:alt" content="Mehsal Studio monogram on a navy background">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
   <link rel="canonical" href="https://mehsalstudio.com/">
   <meta property="og:url" content="https://mehsalstudio.com/">
-  <link rel="stylesheet" href="style.css?v=studio-palette">
+  <link rel="stylesheet" href="style.css?v=home-2026">
+  <link rel="stylesheet" href="home.css?v=1">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://mehsalstudio.com/#studio",
+          "name": "Mehsal Studio",
+          "url": "https://mehsalstudio.com/",
+          "logo": "https://mehsalstudio.com/assets/logo.png",
+          "email": "support@mehsalstudio.com"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://mehsalstudio.com/#website",
+          "name": "Mehsal Studio",
+          "url": "https://mehsalstudio.com/",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://mehsalstudio.com/#studio" }
+        }
+      ]
+    }
+  </script>
 </head>
 <body class="home-page">
-  <header class="hero">
-    <img class="logo" src="assets/logo.png?v=2" width="800" height="614" alt="Mehsal Studio logo: an MS monogram glowing from cyan to violet">
-    <h1>Mehsal Studio</h1>
-    <p class="lead">An independent app studio in Berlin, Germany. We make simple, useful apps for iPhone and Android.</p>
+  <header class="studio-header">
+    <a class="studio-brand" href="/" aria-label="Mehsal Studio home">
+      <img src="assets/favicon.png?v=2" width="36" height="36" alt=""> Mehsal Studio
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Apps</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <main>
-    <section aria-labelledby="projects">
-      <h2 id="projects">Our projects</h2>
+  <main class="studio-main">
+    <section class="studio-hero" aria-labelledby="studio-title">
+      <div class="studio-intro">
+        <p class="studio-location">Independent app studio · Berlin, Germany</p>
+        <h1 id="studio-title">Mehsal Studio <span>Apps for iPhone and Android.</span></h1>
+        <p>Get a second phone number, edit and convert media, or prepare for Germany’s citizenship test.</p>
+        <a class="studio-cta" href="#projects">Explore our apps <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="studio-art" aria-hidden="true">
+        <div class="studio-orbit"></div>
+        <img src="assets/home-logo.png" width="400" height="307" alt="">
+      </div>
+    </section>
+
+    <section class="studio-projects" aria-labelledby="projects">
+      <h2 id="projects">Our apps</h2>
       <div class="cards">
         <article class="card">
-          <img src="assets/callino.png" width="96" height="96" alt="">
+          <img src="assets/callino.png" width="96" height="96" alt="" decoding="async">
           <div>
             <h3><a class="card-link" href="/callino/">Callino</a></h3>
             <p>A second US or Canadian phone number on your iPhone or Android phone.</p>
@@ -41,7 +83,7 @@
           </div>
         </article>
         <article class="card">
-          <img src="assets/mediashot.png" width="96" height="96" alt="">
+          <img src="assets/mediashot.png" width="96" height="96" alt="" decoding="async">
           <div>
             <h3><a class="card-link" href="/mediashot/">MediaShot</a></h3>
             <p>Convert, compress and edit video, audio and images right on your phone.</p>
@@ -53,7 +95,7 @@
           </div>
         </article>
         <article class="card">
-          <img src="assets/passdeutsch.png" width="96" height="96" alt="">
+          <img src="assets/passdeutsch.png" width="96" height="96" alt="" decoding="async">
           <div>
             <h3><a class="card-link" href="/passdeutsch/">PassDeutsch</a></h3>
             <p>Prepare for the German naturalisation test (Einbürgerungstest) at your own pace.</p>
@@ -65,7 +107,7 @@
           </div>
         </article>
         <article class="card">
-          <img src="assets/roto.png" width="96" height="96" alt="">
+          <img src="assets/roto.png" width="96" height="96" alt="" loading="lazy" decoding="async">
           <div>
             <h3><a class="card-link" href="/roto/">Roto</a></h3>
             <p class="badge">Coming soon</p>
@@ -76,7 +118,7 @@
           </div>
         </article>
         <article class="card">
-          <img src="assets/camerist.png" width="96" height="96" alt="">
+          <img src="assets/camerist.png" width="96" height="96" alt="" loading="lazy" decoding="async">
           <div>
             <h3><a class="card-link" href="/camerist/">Camerist</a></h3>
             <p class="badge">Coming soon</p>
@@ -89,9 +131,9 @@
       </div>
     </section>
 
-    <section class="contact" aria-labelledby="contact">
+    <section class="contact studio-contact" aria-labelledby="contact">
       <h2 id="contact">Contact</h2>
-      <p>Questions, feedback or partnership requests: we're happy to hear from you.</p>
+      <p>For app support, feedback, or partnership inquiries.</p>
       <p><a class="button" href="mailto:support@mehsalstudio.com">support@mehsalstudio.com</a></p>
     </section>
   </main>
