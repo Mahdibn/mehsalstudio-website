@@ -319,3 +319,5 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
   font-size: .95rem;
 }
 .studio-form-status:empty { margin-top: -16px; }
+.studio-form .studio-form-status[data-state="success"] { color: #8fe6bd; }
+.studio-form .studio-form-status[data-state="error"] { color: #ffb4ad; }
