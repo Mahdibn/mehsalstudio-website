@@ -26,7 +26,7 @@
     <img class="hero-icon" src="/camerist/icon.png" alt="Camerist app icon">
     <h1>Privacy Policy</h1>
     <p class="tagline">How Camerist handles your data.</p>
-    <span class="chip">Policy version 1.4 · Effective January 2, 2027</span>
+    <span class="chip">Policy version 1.5 · Effective January 2, 2027</span>
   </section>
 
   <ul class="features highlights" data-stagger>
@@ -42,6 +42,7 @@
     <li><a href="#permissions">Permissions</a></li>
     <li><a href="#purchases">Trial and purchases</a></li>
     <li><a href="#contact">When you email us</a></li>
+    <li><a href="#support-requests">Support requests in the app</a></li>
     <li><a href="#rights">Your rights</a></li>
   </ul>
 
@@ -54,7 +55,7 @@
   <section class="doc-section reveal" id="summary">
     <span class="index">2</span>
     <h2>Summary</h2>
-    <p>Camerist records videos and takes photos on your iPhone. We collect no data: the app has no account, no server of ours, no ads, no analytics and no tracking. We never receive your videos, photos or sound. Purchases are handled by Apple.</p>
+    <p>Camerist records videos and takes photos on your iPhone. The app has no account, no ads, no analytics and no tracking, and we never receive your videos, photos or sound. We receive data only when you write to support: in the app (see “Support requests in the app”) or by email. Purchases are handled by Apple.</p>
   </section>
 
   <section class="doc-section reveal" id="camera">
@@ -100,25 +101,43 @@
   <section class="doc-section reveal" id="contact">
     <span class="index">8</span>
     <h2>When you email us</h2>
-    <p>You can write to <a href="mailto:support@mehsalstudio.com">support@mehsalstudio.com</a>, also with Contact Support in the app’s settings. It opens an email in your own mail app, with the app version, iPhone model and iOS version in the text, which you can remove before sending. Camerist itself sends nothing. When you send it, Mehdi Bahreini Nejad receives your email address and what you write, and uses them only to answer you. Legal basis: our legitimate interest in answering your request (Art. 6(1)(f) GDPR). We delete the emails when they are no longer needed, unless the law requires us to keep them.</p>
+    <p>You can write to <a href="mailto:support@mehsalstudio.com">support@mehsalstudio.com</a>, also with Email Support in the app’s settings. It opens an email in your own mail app, with the app version, iPhone model and iOS version in the text, which you can remove before sending. Camerist itself sends nothing. When you send it, Mehdi Bahreini Nejad receives your email address and what you write, and uses them only to answer you. Legal basis: our legitimate interest in answering your request (Art. 6(1)(f) GDPR). We delete the emails when they are no longer needed, unless the law requires us to keep them.</p>
+  </section>
+
+  <section class="doc-section reveal" id="support-requests">
+    <span class="index">9</span>
+    <h2>Support requests in the app</h2>
+    <p>On iPhone and iPad, <em>Settings → Contact Support</em> lets you write to us in the app (Camerist 1.0, build 11 and later). The Lock Screen camera offers email only. Nothing is sent, and the app signs in nowhere, until you send your first request. When you do, we receive:</p>
+    <ul>
+      <li>the topic you choose and the text you write, and later your replies. You cannot attach photos or videos, and the app never sends your videos, photos or sound;</li>
+      <li>an email address, only if you type one. It is optional; we use it only to answer your request;</li>
+      <li>facts that help us answer: app version and build number, iOS version and device model. The form shows all of them before you send;</li>
+      <li>a random guest ID. Camerist has no accounts: with your first request the app signs in anonymously with Google Firebase Authentication, so your requests and our answers reach only the app on this device.</li>
+    </ul>
+    <p><strong>While you write a reply:</strong> while you write in an open request, the app tells our support panel that you are typing. Only that signal is sent, never what you write; it ends by itself after a few seconds and is not saved. Your text is sent only when you tap Send.</p>
+    <p><strong>Answers:</strong> our answer appears in the request, and a red dot on the Settings button shows that there is a new one. The app asks the support server for new answers only after you have sent a request, while the app is open. Camerist sends no notifications about answers.</p>
+    <p><strong>Protection against misuse:</strong> to make sure requests come from the real app, the app uses Firebase App Check with Apple App Attest, only when you use Contact Support. To limit spam, the support server counts new requests per network address and day. It stores only a one-way hash of the address with the app and the day, never the address itself, and deletes the count automatically after a few days.</p>
+    <p><strong>Where it is stored:</strong> support requests and our answers are stored with Google Firebase (Cloud Firestore) in the europe-west3 region (Frankfurt, Germany), and our support server runs on Google Cloud Functions for Firebase in the same region. Like any web service, Google processes technical data such as IP addresses and request logs to run and secure it. Google acts as our processor.</p>
+    <p><strong>How long we keep it:</strong> until you delete it. <em>Contact Support → Delete My Support Data</em> deletes all your requests and our answers from the support server, and the guest ID. There is no other automatic deletion. If you delete the app without doing this, your requests can no longer be opened in it; write to us by email with the request number shown in the app if you want them deleted.</p>
+    <p>Legal basis: Art. 6(1)(b) GDPR, to answer your request, and our legitimate interest in protecting the support service from misuse (Art. 6(1)(f) GDPR). You can always write to us by email instead (see above).</p>
   </section>
 
   <section class="doc-section reveal" id="children">
-    <span class="index">9</span>
+    <span class="index">10</span>
     <h2>Children</h2>
     <p>The app is not directed at children under 16.</p>
   </section>
 
   <section class="doc-section reveal" id="rights">
-    <span class="index">10</span>
+    <span class="index">11</span>
     <h2>Your rights</h2>
-    <p>Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and objection. Because the app sends us no data, this mostly concerns emails you have sent us. Contact us at <a href="mailto:support@mehsalstudio.com">support@mehsalstudio.com</a>. You also have the right to lodge a complaint with a data protection supervisory authority.</p>
+    <p>Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and objection. Because the app sends us data only when you write to support, this concerns your support requests and emails. Contact us at <a href="mailto:support@mehsalstudio.com">support@mehsalstudio.com</a>. You also have the right to lodge a complaint with a data protection supervisory authority.</p>
   </section>
 
   <section class="doc-section reveal" id="changes">
-    <span class="index">11</span>
+    <span class="index">12</span>
     <h2>Changes</h2>
-    <p>We update this policy when the app or its data practices change. The current policy is always at this URL. Version 1.1 explains how Beauty and Auto-Director look for faces and voices on your iPhone. Version 1.2 explains how the album uses your Photos library. Version 1.3 explains Hand to shoot. Version 1.4 gives the support address and explains Contact Support in the app.</p>
+    <p>We update this policy when the app or its data practices change. The current policy is always at this URL. Version 1.1 explains how Beauty and Auto-Director look for faces and voices on your iPhone. Version 1.2 explains how the album uses your Photos library. Version 1.3 explains Hand to shoot. Version 1.4 gives the support address and explains Contact Support in the app. Version 1.5 explains support requests in the app.</p>
   </section>
 </main>
 
